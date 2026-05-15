@@ -3,328 +3,191 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>កម្មវិធីចាប់ឈ្មោះសិស្សដោយចៃដន្យ</title>
+    <title>ប្រព័ន្ធគ្រប់គ្រងមេរៀនឌីជីថល - Rean.org</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Freehand&family=Kantumruy+Pro:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         body {
-            font-family: 'Kantumruy Pro', sans-serif;
-            background: radial-gradient(circle, #1e293b 0%, #0f172a 100%);
-            min-height: 100vh;
-            overflow-x: hidden;
+            font-family: 'Kantumruy Pro', 'Inter', sans-serif;
+            background-color: #f1f5f9;
         }
-        .glass-morphism {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+        .sidebar-item:hover {
+            background-color: #e2e8f0;
         }
-        .wheel-container {
-            position: relative;
-            width: 100%;
-            max-width: 500px;
-            aspect-ratio: 1/1;
+        .active-menu {
+            background-color: #dcfce7;
+            color: #166534;
+            border-left: 4px solid #22c55e;
         }
-        #wheel-canvas {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            box-shadow: 0 0 50px rgba(0,0,0,0.5), 0 0 20px rgba(59, 130, 246, 0.5);
+        .video-card {
+            transition: all 0.3s ease;
         }
-        .pointer {
-            position: absolute;
-            top: -20px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 40px;
-            height: 60px;
-            background: #ef4444;
-            clip-path: polygon(50% 100%, 0 0, 100% 0);
-            z-index: 10;
-            filter: drop-shadow(0 4px 4px rgba(0,0,0,0.5));
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
         }
-        /* Custom scrollbar for textarea */
-        textarea::-webkit-scrollbar {
-            width: 8px;
-        }
-        textarea::-webkit-scrollbar-thumb {
-            background: #3b82f6;
-            border-radius: 10px;
-        }
-        .winner-animation {
-            animation: pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        @keyframes pop {
-            0% { transform: scale(0.5); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
+        input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            ring: 2px;
+            ring-color: #bfdbfe;
         }
     </style>
 </head>
-<body class="text-white flex flex-col items-center p-4 md:p-8">
+<body class="flex flex-col md:flex-row min-h-screen">
 
-    <header class="text-center mb-8 w-full max-w-6xl">
-        <h1 class="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400 mb-2">
-            កង់វិលសំណាងក្នុងថ្នាក់រៀន
-        </h1>
-        <p class="text-slate-400">ជ្រើសរើសសិស្សដោយយុត្តិធម៌ និងមានភាពសប្បាយរីករាយ</p>
-    </header>
+    <!-- Sidebar -->
+    <aside class="w-full md:w-72 bg-white border-r border-gray-200 flex flex-col shrink-0">
+        <div class="p-6 text-center border-b">
+            <div class="flex flex-col items-center">
+                <div class="w-16 h-16 bg-blue-50 rounded-full flex items-center justify-center mb-2">
+                    <i class="fas fa-graduation-cap text-3xl text-blue-600"></i>
+                </div>
+                <h1 class="text-xl font-bold text-blue-700">Rean.org</h1>
+                <p class="text-xs text-gray-500">បណ្ណាល័យ AI សម្រាប់គ្រូ</p>
+            </div>
+        </div>
 
-    <main class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
+            <a href="#" class="flex items-center p-3 text-red-600 font-bold rounded-lg sidebar-item">
+                <i class="fas fa-tools mr-3"></i>  ឧបករណ៍បង្កើត Prompt
+            </a>
+            <a href="#" class="flex items-center p-3 text-green-700 bg-green-50 font-bold rounded-lg sidebar-item active-menu">
+                <i class="fas fa-book-open mr-3"></i> រៀនតាក់តែង AI រដ្ឋបាលសាលា
+            </a>
+            <a href="#" class="flex items-center p-3 text-gray-700 rounded-lg sidebar-item">
+                <i class="fas fa-user-graduate mr-3"></i> ចូលអានសៀវភៅទី២
+            </a>
+            <div class="pt-4 pb-2">
+                <span class="text-xs font-bold text-gray-400 uppercase px-3">រដ្ឋបាល</span>
+            </div>
+            <a href="#" class="flex items-center p-3 text-red-500 bg-red-50 rounded-lg sidebar-item">
+                <i class="fas fa-user-shield mr-3"></i> Admin Panel
+            </a>
+            <a href="#" class="flex items-center p-3 text-gray-700 rounded-lg sidebar-item">
+                <i class="fas fa-video mr-3"></i> គ្រប់គ្រង Video មេរៀន
+            </a>
+            <a href="#" class="flex items-center p-3 text-gray-700 rounded-lg sidebar-item">
+                <i class="fas fa-sync-alt mr-3"></i> Reset ឧបករណ៍អ្នករៀន
+            </a>
+            <a href="#" class="flex items-center p-3 text-green-700 bg-green-50 rounded-lg sidebar-item">
+                <i class="fas fa-play-circle mr-3"></i> Video មេរៀន
+            </a>
+        </nav>
+
+        <div class="p-4 border-t">
+            <button class="w-full flex items-center justify-center p-2 text-red-500 border border-red-200 rounded-lg hover:bg-red-50">
+                <i class="fas fa-sign-out-alt mr-2"></i> ចាកចេញ
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-4 md:p-8 overflow-y-auto">
         
-        <section class="lg:col-span-4 order-2 lg:order-1 flex flex-col gap-4">
-            <div class="glass-morphism p-6 rounded-3xl shadow-xl">
-                <h2 class="text-xl font-semibold mb-4 flex items-center gap-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                    </svg>
-                    បញ្ជីឈ្មោះសិស្ស
-                </h2>
-                <textarea id="nameInput" 
-                    class="w-full h-64 bg-slate-900/50 border border-slate-700 rounded-2xl p-4 text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
-                    placeholder="សូមបញ្ចូលឈ្មោះសិស្ស (ចុះបន្ទាត់មួយ ឈ្មោះមួយ)"></textarea>
-                
-                <div class="mt-4 flex flex-col gap-3">
-                    <label class="flex items-center gap-3 cursor-pointer group">
-                        <input type="checkbox" id="removeAfterWin" class="w-5 h-5 accent-blue-500">
-                        <span class="text-sm text-slate-300 group-hover:text-white transition-colors">ដកឈ្មោះចេញក្រោយពេលឈ្នះ</span>
-                    </label>
-                    <button id="saveBtn" class="bg-slate-700 hover:bg-slate-600 py-2 rounded-xl text-sm transition-all flex items-center justify-center gap-2">
-                        រក្សាទុកបញ្ជីឈ្មោះ
-                    </button>
+        <!-- Profile Input Section -->
+        <section class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm mb-8">
+            <div class="flex items-center mb-4">
+                <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-3">
+                    <i class="fas fa-user-edit text-blue-600"></i>
+                </div>
+                <h2 class="text-lg font-bold text-gray-800">ព័ត៌មានអ្នកប្រើប្រាស់</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 mb-1 ml-1">ឈ្មោះពេញ</label>
+                    <input type="text" placeholder="បញ្ចូលឈ្មោះរបស់អ្នក..." class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white transition-all">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 mb-1 ml-1">តួនាទី / ស្ថាប័ន</label>
+                    <input type="text" placeholder="ឧទាហរណ៍៖ លោកគ្រូ កម្រិតបឋម" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white transition-all">
                 </div>
             </div>
         </section>
 
-        <section class="lg:col-span-8 order-1 lg:order-2 flex flex-col items-center">
-            <div class="wheel-container">
-                <div class="pointer"></div>
-                <canvas id="wheel-canvas"></canvas>
+        <header class="mb-8 flex justify-between items-end">
+            <div>
+                <h2 class="text-2xl font-bold text-gray-800">វីដេអូបង្រៀនថ្មីៗ</h2>
+                <p class="text-gray-500 italic text-sm">ជ្រើសរើសមេរៀនដើម្បីចាប់ផ្តើមសិក្សាជាមួយ AI</p>
             </div>
+            <div class="hidden sm:block">
+                <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-bold">
+                    <i class="fas fa-check-circle mr-1"></i> កំណែអាប់ដេតចុងក្រោយ
+                </span>
+            </div>
+        </header>
+
+        <!-- Video Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6">
             
-            <div class="mt-12 flex gap-4">
-                <button id="spinBtn" class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white px-12 py-4 rounded-full text-2xl font-bold shadow-lg shadow-blue-500/30 transform transition active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
-                    បង្វិលឥឡូវនេះ
-                </button>
+            <!-- Video Item 1 -->
+            <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 video-card">
+                <div class="relative aspect-video bg-gray-900 flex items-center justify-center">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    <i class="fab fa-youtube text-red-600 text-5xl z-10"></i>
+                    <div class="absolute bottom-3 right-3 bg-black/70 text-white text-[10px] px-2 py-1 rounded">
+                        12:45
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-gray-800 mb-2 line-clamp-2">ការបង្កើតកិច្ចតែងការ ដោយប្រើ Google AI សម្រាប់គ្រូបង្រៀន</h3>
+                    <p class="text-xs text-gray-500 mb-4">របៀបប្រើប្រាស់ Build App</p>
+                    <div class="flex space-x-2">
+                        <button class="flex-1 bg-orange-100 text-orange-600 py-2 rounded-lg text-xs font-bold hover:bg-orange-200 transition-colors">
+                            <i class="fas fa-edit mr-1"></i> កែ
+                        </button>
+                        <button class="flex-1 bg-red-100 text-red-600 py-2 rounded-lg text-xs font-bold hover:bg-red-200 transition-colors">
+                            <i class="fas fa-trash-alt mr-1"></i> លុប
+                        </button>
+                    </div>
+                </div>
             </div>
-        </section>
+
+            <!-- Video Item 2 -->
+            <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 video-card">
+                <div class="relative aspect-video bg-gray-800 flex items-center justify-center text-white p-4 text-center">
+                    <div class="z-10">
+                        <h4 class="text-sm font-bold">Build with AI Studio</h4>
+                        <i class="fab fa-youtube text-red-600 text-4xl mt-2 block"></i>
+                    </div>
+                    <div class="absolute inset-0 bg-blue-900/20"></div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-gray-800 mb-2 line-clamp-2">ការយក App Build ក្នុង AI Studio យកទៅ Deploy បង្ហោះលើ Web</h3>
+                    <p class="text-xs text-gray-500 mb-4">របៀប Publish App</p>
+                    <div class="flex space-x-2">
+                        <button class="flex-1 bg-orange-100 text-orange-600 py-2 rounded-lg text-xs font-bold hover:bg-orange-200">
+                            <i class="fas fa-edit mr-1"></i> កែ
+                        </button>
+                        <button class="flex-1 bg-red-100 text-red-600 py-2 rounded-lg text-xs font-bold hover:bg-red-200">
+                            <i class="fas fa-trash-alt mr-1"></i> លុប
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Item 3 -->
+            <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 video-card">
+                <div class="relative aspect-video bg-emerald-900 flex items-center justify-center">
+                    <i class="fab fa-youtube text-red-600 text-5xl"></i>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-gray-800 mb-2 line-clamp-2">ការប្រើ Tool Canva ប្រើមុខងារសរសេរអត្ថបទ និងបង្កើតរូបភាព</h3>
+                    <p class="text-xs text-gray-500 mb-4">Canva for Education</p>
+                    <div class="flex space-x-2">
+                        <button class="flex-1 bg-orange-100 text-orange-600 py-2 rounded-lg text-xs font-bold hover:bg-orange-200">
+                            <i class="fas fa-edit mr-1"></i> កែ
+                        </button>
+                        <button class="flex-1 bg-red-100 text-red-600 py-2 rounded-lg text-xs font-bold hover:bg-red-200">
+                            <i class="fas fa-trash-alt mr-1"></i> លុប
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
     </main>
 
-    <div id="resultModal" class="fixed inset-0 bg-black/80 flex items-center justify-center z-50 hidden opacity-0 transition-opacity duration-300">
-        <div class="bg-slate-800 p-8 md:p-12 rounded-[40px] text-center max-w-md w-full mx-4 border-2 border-blue-500 shadow-[0_0_50px_rgba(59,130,246,0.3)] winner-animation">
-            <h3 class="text-xl text-blue-400 font-bold mb-2">អបអរសាទរ! អ្នកឈ្នះគឺ៖</h3>
-            <div id="winnerName" class="text-5xl md:text-6xl font-black text-white my-6 drop-shadow-lg">---</div>
-            <button id="closeModal" class="mt-4 bg-white text-slate-900 px-8 py-3 rounded-full font-bold hover:bg-blue-100 transition-colors">
-                បន្តទៀត
-            </button>
-        </div>
-    </div>
-
-    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-[60]"></canvas>
-
-    <script>
-        const canvas = document.getElementById('wheel-canvas');
-        const ctx = canvas.getContext('2d');
-        const nameInput = document.getElementById('nameInput');
-        const spinBtn = document.getElementById('spinBtn');
-        const resultModal = document.getElementById('resultModal');
-        const winnerNameDisplay = document.getElementById('winnerName');
-        const closeModal = document.getElementById('closeModal');
-        const removeAfterWin = document.getElementById('removeAfterWin');
-        const saveBtn = document.getElementById('saveBtn');
-
-        let names = [];
-        let startAngle = 0;
-        let arc = 0;
-        let spinTimeout = null;
-        let spinAngleStart = 10;
-        let spinTime = 0;
-        let spinTimeTotal = 0;
-
-        // Sound Effects
-        const synth = new Tone.PolySynth(Tone.Synth).toDestination();
-        const tada = new Tone.Sampler({
-            urls: { C4: "https://tonejs.github.io/audio/berklee/gong_1.mp3" }
-        }).toDestination();
-
-        function drawWheel() {
-            const lines = nameInput.value.split('\n').filter(n => n.trim() !== "");
-            names = lines.length > 0 ? lines : ["បញ្ចូលឈ្មោះ", "សិស្ស", "ក្នុងប្រអប់", "ខាងឆ្វេង"];
-            
-            const numNames = names.length;
-            arc = Math.PI / (numNames / 2);
-            
-            canvas.width = 1000;
-            canvas.height = 1000;
-            ctx.clearRect(0,0,1000,1000);
-
-            names.forEach((name, i) => {
-                const angle = startAngle + i * arc;
-                
-                // Drawing sectors
-                ctx.fillStyle = `hsl(${i * (360 / numNames)}, 70%, 50%)`;
-                ctx.beginPath();
-                ctx.arc(500, 500, 480, angle, angle + arc, false);
-                ctx.lineTo(500, 500);
-                ctx.fill();
-                ctx.strokeStyle = "rgba(255,255,255,0.2)";
-                ctx.lineWidth = 2;
-                ctx.stroke();
-
-                // Drawing Text
-                ctx.save();
-                ctx.fillStyle = "white";
-                ctx.translate(500 + Math.cos(angle + arc / 2) * 350, 500 + Math.sin(angle + arc / 2) * 350);
-                ctx.rotate(angle + arc / 2 + Math.PI / 2);
-                ctx.font = 'bold 35px "Kantumruy Pro"';
-                const textWidth = ctx.measureText(name).width;
-                ctx.fillText(name, -textWidth / 2, 0);
-                ctx.restore();
-            });
-
-            // Center circle
-            ctx.beginPath();
-            ctx.arc(500, 500, 40, 0, Math.PI * 2, false);
-            ctx.fillStyle = "#1e293b";
-            ctx.fill();
-            ctx.strokeStyle = "white";
-            ctx.lineWidth = 5;
-            ctx.stroke();
-        }
-
-        function rotateWheel() {
-            spinTime += 30;
-            if (spinTime >= spinTimeTotal) {
-                stopRotateWheel();
-                return;
-            }
-            const spinAngle = spinAngleStart - easeOut(spinTime, 0, spinAngleStart, spinTimeTotal);
-            startAngle += (spinAngle * Math.PI / 180);
-            drawWheel();
-            
-            // Sound tick
-            if (Math.floor(spinTime/100) % 2 === 0) {
-                synth.triggerAttackRelease("C5", "32n", undefined, 0.1);
-            }
-
-            spinTimeout = setTimeout(rotateWheel, 30);
-        }
-
-        function stopRotateWheel() {
-            clearTimeout(spinTimeout);
-            const degrees = startAngle * 180 / Math.PI + 90;
-            const arcd = arc * 180 / Math.PI;
-            const index = Math.floor((360 - degrees % 360) / arcd);
-            const winner = names[index < 0 ? names.length + index : index];
-            
-            showResult(winner);
-        }
-
-        function easeOut(t, b, c, d) {
-            const ts = (t /= d) * t;
-            const tc = ts * t;
-            return b + c * (tc + -3 * ts + 3 * t);
-        }
-
-        function showResult(winner) {
-            winnerNameDisplay.innerText = winner;
-            resultModal.classList.remove('hidden');
-            setTimeout(() => resultModal.classList.remove('opacity-0'), 10);
-            
-            // Play success sound
-            Tone.start();
-            tada.triggerAttack("C4");
-            startConfetti();
-
-            if (removeAfterWin.checked) {
-                const updatedNames = names.filter(n => n !== winner);
-                nameInput.value = updatedNames.join('\n');
-            }
-        }
-
-        // Confetti Implementation
-        const confCanvas = document.getElementById('confetti-canvas');
-        const confCtx = confCanvas.getContext('2d');
-        let particles = [];
-
-        function startConfetti() {
-            confCanvas.width = window.innerWidth;
-            confCanvas.height = window.innerHeight;
-            particles = [];
-            for (let i = 0; i < 150; i++) {
-                particles.push({
-                    x: Math.random() * confCanvas.width,
-                    y: Math.random() * confCanvas.height - confCanvas.height,
-                    size: Math.random() * 10 + 5,
-                    color: `hsl(${Math.random() * 360}, 80%, 60%)`,
-                    speed: Math.random() * 5 + 2,
-                    angle: Math.random() * 6
-                });
-            }
-            requestAnimationFrame(updateConfetti);
-        }
-
-        function updateConfetti() {
-            confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
-            particles.forEach(p => {
-                p.y += p.speed;
-                p.angle += 0.1;
-                confCtx.fillStyle = p.color;
-                confCtx.save();
-                confCtx.translate(p.x, p.y);
-                confCtx.rotate(p.angle);
-                confCtx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
-                confCtx.restore();
-            });
-            if (particles.some(p => p.y < confCanvas.height)) {
-                requestAnimationFrame(updateConfetti);
-            }
-        }
-
-        spinBtn.addEventListener('click', () => {
-            if (names.length === 0 || (names.length === 1 && names[0] === "")) return;
-            spinBtn.disabled = true;
-            spinAngleStart = Math.random() * 10 + 10;
-            spinTime = 0;
-            spinTimeTotal = Math.random() * 3000 + 4000;
-            rotateWheel();
-        });
-
-        closeModal.addEventListener('click', () => {
-            resultModal.classList.add('opacity-0');
-            setTimeout(() => {
-                resultModal.classList.add('hidden');
-                spinBtn.disabled = false;
-                drawWheel();
-            }, 300);
-        });
-
-        nameInput.addEventListener('input', drawWheel);
-
-        saveBtn.addEventListener('click', () => {
-            localStorage.setItem('studentNames', nameInput.value);
-            // Visual feedback for save
-            saveBtn.innerText = "បានរក្សាទុក!";
-            saveBtn.classList.replace('bg-slate-700', 'bg-emerald-600');
-            setTimeout(() => {
-                saveBtn.innerText = "រក្សាទុកបញ្ជីឈ្មោះ";
-                saveBtn.classList.replace('bg-emerald-600', 'bg-slate-700');
-            }, 2000);
-        });
-
-        // Initialize from local storage
-        window.onload = () => {
-            const savedNames = localStorage.getItem('studentNames');
-            if (savedNames) {
-                nameInput.value = savedNames;
-            } else {
-                nameInput.value = "សុខា\nពិសិដ្ឋ\nណារី\nមុន្នី\nដារ៉ា\nសុភ័ក្រ\nចាន់ណា\nវិបុល";
-            }
-            drawWheel();
-        };
-
-        // Resize handler
-        window.addEventListener('resize', drawWheel);
-
-    </script>
 </body>
 </html>
